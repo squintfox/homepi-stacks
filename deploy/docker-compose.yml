@@ -11,6 +11,9 @@ services:
       - ${HPI_LOCAL_DATA_PATH}/semaphore/postgres_db:/var/lib/postgresql
     networks:
       - webproxy-backend
+    deploy:
+      labels:
+        getwud.app/tag.include: '^$${major}(?:\.\d+)?$$'
 
   semaphore:
     image: semaphoreui/semaphore:latest
@@ -26,16 +29,26 @@ services:
       SEMAPHORE_ADMIN: admin
       SEMAPHORE_ADMIN_PASSWORD: changeme
       SEMAPHORE_ADMIN_NAME: Admin
-      SEMAPHORE_ADMIN_EMAIL: ${HPI_PRIMARY_EMAIL}
-      SEMAPHORE_EMAIL_ALERT: 'true'
+      # SEMAPHORE_ADMIN_EMAIL: ${HPI_PRIMARY_EMAIL}
+      SEMAPHORE_EMAIL_ALERT: "true"
       SEMAPHORE_EMAIL_SENDER: deploy@${HPI_DNS_DOMAIN}
       SEMAPHORE_EMAIL_HOST: notify${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}
       SEMAPHORE_EMAIL_PORT: 8025
-      SEMAPHORE_EMAIL_USERNAME: ''
-      SEMAPHORE_EMAIL_PASSWORD: ''
-      SEMAPHORE_EMAIL_SECURE: 'false'
+      SEMAPHORE_EMAIL_USERNAME: ""
+      SEMAPHORE_EMAIL_PASSWORD: ""
+      SEMAPHORE_EMAIL_SECURE: "false"
       SEMAPHORE_WEB_ROOT: https://deploy${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}:${HPI_HTTPS_PORT}
       TZ: ${HPI_TIME_ZONE}
+      SEMAPHORE_OIDC_PROVIDERS: '{
+          "keycloak": {
+            "display_name": "Sign in with Keycloak",
+            "provider_url": "https://auth${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}${SEMAPHORE_OIDC_PROVIDER_PORT_SUFFIX}/realms/master",
+            "client_id": "${SEMAPHORE_OIDC_CLIENT_ID}",
+            "client_secret": "${SEMAPHORE_OIDC_CLIENT_SECRET}",
+            "redirect_url": "https://deploy${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}:${HPI_HTTPS_PORT}/api/auth/oidc/keycloak/redirect",
+            "username_claim": "preferred_username"
+          }
+        }'
     # ports:
     #   - 3000:3000
     configs:
@@ -54,7 +67,7 @@ services:
     deploy:
       labels:
         homepage.group: Network & Administration
-        homepage.name: Deploy  
+        homepage.name: Deploy
         homepage.icon: sh-semaphore-ui
         homepage.href: https://deploy${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}:${HPI_HTTPS_PORT}/
 
@@ -65,4 +78,3 @@ networks:
 configs:
   semaphore_requirements:
     file: ./files/requirements.txt
-

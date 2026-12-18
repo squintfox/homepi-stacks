@@ -17,107 +17,107 @@ services:
       # static
       DB_DATABASE: ${SNIPE_DB_DATABASE}
 
-      APP_PORT: 8000
-      APP_ENV: production
+      ALLOW_BACKUP_DELETE: "false"
+      ALLOW_DATA_PURGE: "false"
+      ALLOW_IFRAMING: "false"
+      ALL_BACKUP_KEEP_DAYS: 7
+      API_THROTTLE_PER_MINUTE: 1000
+      API_TOKEN_EXPIRATION_YEARS: 40
+      APP_CIPHER: AES-256-CBC
       APP_DEBUG: "false"
-      APP_URL: https://assets${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}:${HPI_HTTPS_PORT}
-      APP_TIMEZONE: ${HPI_TIME_ZONE}
+      APP_ENV: production
+      APP_FORCE_TLS: "false"
       APP_LOCALE: en-US
-      MAX_RESULTS: 500
-      PRIVATE_FILESYSTEM_DISK: local
-      PUBLIC_FILESYSTEM_DISK: local_public
+      APP_LOCKED: "false"
+      APP_PORT: 8000
+      APP_TIMEZONE: ${HPI_TIME_ZONE}
+      APP_TRUSTED_HEADERS: HEADER_X_FORWARDED_FOR,HEADER_X_FORWARDED_HOST,HEADER_X_FORWARDED_PROTO,HEADER_X_FORWARDED_PORT
+      APP_TRUSTED_PROXIES: 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16
+      APP_URL: https://assets${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}:${HPI_HTTPS_PORT}
+      AWS_ACCESS_KEY_ID: null
+      AWS_DEFAULT_REGION: null
+      AWS_SECRET_ACCESS_KEY: null
+      BACKUP_ENV: "true"
+      BS_TABLE_STORAGE: localStorage
+      CACHE_DRIVER: file
+      CACHE_PREFIX: snipeit
+      COOKIE_DOMAIN: null
+      COOKIE_NAME: snipeit_session
+      CORS_ALLOWED_ORIGINS: null
+      DAILY_BACKUP_KEEP_DAYS: 16
+      DB_CHARSET: utf8mb4
+      DB_COLLATION: utf8mb4_unicode_ci
       DB_CONNECTION: mysql
+      DB_DUMP_PATH: /usr/bin
       DB_HOST: snipe-db
       DB_PORT: 3306
       DB_PREFIX: null
-      DB_DUMP_PATH: /usr/bin
-      DB_CHARSET: utf8mb4
-      DB_COLLATION: utf8mb4_unicode_ci
       DB_SANITIZE_BY_DEFAULT: "false"
       DB_SSL: "false"
+      DB_SSL_CA_PATH: null
+      DB_SSL_CERT_PATH: null
+      DB_SSL_CIPHER: null
       DB_SSL_IS_PAAS: "false"
       DB_SSL_KEY_PATH: null
-      DB_SSL_CERT_PATH: null
-      DB_SSL_CA_PATH: null
-      DB_SSL_CIPHER: null
-      MAIL_MAILER: smtp
-      MAIL_HOST: notify${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}
-      MAIL_PORT: 8025
-      MAIL_USERNAME: null
-      MAIL_PASSWORD: null
-      MAIL_TLS_VERIFY_PEER: "false"
+      ENABLE_CSP: "false"
+      ENABLE_HSTS: "false"
+      ENCRYPT: "false"
+      EXPIRE_ON_CLOSE: "false"
+      GOOGLE_MAPS_API: null
+      IMAGE_LIB: gd
+      LDAP_MEM_LIM: 500M
+      LDAP_TIME_LIM: 600
+      LOGIN_LOCKOUT_DURATION: 60
+      LOGIN_MAX_ATTEMPTS: 5
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: warning
+      LOG_MAX_DAYS: 10
+      MAIL_AUTO_EMBED_METHOD: attachment
+      MAIL_BACKUP_NOTIFICATION_ADDRESS: ${HPI_PRIMARY_EMAIL}
+      MAIL_BACKUP_NOTIFICATION_DRIVER: mail
       MAIL_FROM_ADDR: assets@${HPI_DNS_DOMAIN}
       MAIL_FROM_NAME: Snipe-IT
+      MAIL_HOST: notify${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}
+      MAIL_MAILER: smtp
+      MAIL_PASSWORD: ""
+      MAIL_PORT: 8025
       MAIL_REPLYTO_ADDR: assets@${HPI_DNS_DOMAIN}
       MAIL_REPLYTO_NAME: Snipe-IT
-      MAIL_AUTO_EMBED_METHOD: attachment
-      ALLOW_BACKUP_DELETE: "false"
-      ALLOW_DATA_PURGE: "false"
-      IMAGE_LIB: gd
-      MAIL_BACKUP_NOTIFICATION_DRIVER: mail
-      MAIL_BACKUP_NOTIFICATION_ADDRESS: ${HPI_PRIMARY_EMAIL}
-      BACKUP_ENV: "true"
-      ALL_BACKUP_KEEP_DAYS: 7
-      DAILY_BACKUP_KEEP_DAYS: 16
-      WEEKLY_BACKUP_KEEP_WEEKS: 8
+      MAIL_TLS_VERIFY_PEER: "false"
+      MAIL_USERNAME: ""
+      MAX_RESULTS: 500
+      MEMCACHED_HOST: null
+      MEMCACHED_PORT: null
       MONTHLY_BACKUP_KEEP_MONTHS: 4
-      YEARLY_BACKUP_KEEP_YEARS: 2
-      PHP_UPLOAD_LIMIT: 50
-      PHP_POST_MAX_SIZE: 50
-      PHP_UPLOAD_MAX_FILESIZE: 50
       PHP_MEMORY_LIMIT: 50
-      SESSION_LIFETIME: 60
-      EXPIRE_ON_CLOSE: "false"
-      ENCRYPT: "false"
-      COOKIE_NAME: snipeit_session
-      COOKIE_DOMAIN: null
-      SECURE_COOKIES: "true"
-      API_TOKEN_EXPIRATION_YEARS: 40
-      API_THROTTLE_PER_MINUTE: 1000
-      BS_TABLE_STORAGE: localStorage
-      APP_TRUSTED_PROXIES: 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16
-      APP_TRUSTED_HEADERS: HEADER_X_FORWARDED_FOR,HEADER_X_FORWARDED_HOST,HEADER_X_FORWARDED_PROTO,HEADER_X_FORWARDED_PORT
-      ALLOW_IFRAMING: "false"
-      REFERRER_POLICY: same-origin
-      ENABLE_CSP: "false"
-      CORS_ALLOWED_ORIGINS: null
-      ENABLE_HSTS: "false"
-      CACHE_DRIVER: file
-      SESSION_DRIVER: file
+      PHP_POST_MAX_SIZE: 50
+      PHP_UPLOAD_LIMIT: 50
+      PHP_UPLOAD_MAX_FILESIZE: 50
+      PRIVATE_AWS_ACCESS_KEY_ID: null
+      PRIVATE_AWS_BUCKET: null
+      PRIVATE_AWS_BUCKET_ROOT: null
+      PRIVATE_AWS_DEFAULT_REGION: null
+      PRIVATE_AWS_SECRET_ACCESS_KEY: null
+      PRIVATE_AWS_URL: null
+      PRIVATE_FILESYSTEM_DISK: local
+      PUBLIC_AWS_ACCESS_KEY_ID: null
+      PUBLIC_AWS_BUCKET: null
+      PUBLIC_AWS_BUCKET_ROOT: null
+      PUBLIC_AWS_DEFAULT_REGION: null
+      PUBLIC_AWS_SECRET_ACCESS_KEY: null
+      PUBLIC_AWS_URL: null
+      PUBLIC_FILESYSTEM_DISK: local_public
       QUEUE_DRIVER: sync
-      CACHE_PREFIX: snipeit
       REDIS_HOST: redis
       REDIS_PASSWORD: null
       REDIS_PORT: 6379
-      MEMCACHED_HOST: null
-      MEMCACHED_PORT: null
-      PUBLIC_AWS_SECRET_ACCESS_KEY: null
-      PUBLIC_AWS_ACCESS_KEY_ID: null
-      PUBLIC_AWS_DEFAULT_REGION: null
-      PUBLIC_AWS_BUCKET: null
-      PUBLIC_AWS_URL: null
-      PUBLIC_AWS_BUCKET_ROOT: null
-      PRIVATE_AWS_ACCESS_KEY_ID: null
-      PRIVATE_AWS_SECRET_ACCESS_KEY: null
-      PRIVATE_AWS_DEFAULT_REGION: null
-      PRIVATE_AWS_BUCKET: null
-      PRIVATE_AWS_URL: null
-      PRIVATE_AWS_BUCKET_ROOT: null
-      AWS_ACCESS_KEY_ID: null
-      AWS_SECRET_ACCESS_KEY: null
-      AWS_DEFAULT_REGION: null
-      LOGIN_MAX_ATTEMPTS: 5
-      LOGIN_LOCKOUT_DURATION: 60
+      REFERRER_POLICY: same-origin
       RESET_PASSWORD_LINK_EXPIRES: 900
-      LOG_CHANNEL: stderr
-      LOG_MAX_DAYS: 10
-      APP_LOCKED: "false"
-      APP_CIPHER: AES-256-CBC
-      APP_FORCE_TLS: "false"
-      GOOGLE_MAPS_API: null
-      LDAP_MEM_LIM: 500M
-      LDAP_TIME_LIM: 600
-      LOG_LEVEL: warning
+      SECURE_COOKIES: "true"
+      SESSION_DRIVER: file
+      SESSION_LIFETIME: 60
+      WEEKLY_BACKUP_KEEP_WEEKS: 8
+      YEARLY_BACKUP_KEEP_YEARS: 2
     networks:
       - webproxy-backend
     labels:
@@ -146,22 +146,6 @@ services:
       # MYSQL_ROOT_PASSWORD: 
     networks:
       - webproxy-backend
-
-  snipe-mcp:
-    image: registry${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}:${HPI_HTTPS_PORT}/snipe-mcp:latest
-    dns:
-      - ${HPI_LOCAL_IP_ADDRESS}
-    user: "${HPI_APP_UID:-1000}:${HPI_APP_GID:-1000}"
-    environment:
-      SNIPEIT_URL: https://assets${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}:${HPI_HTTPS_PORT}/
-      SNIPEIT_TOKEN: dummy_token  # needs to exist but has no effect
-    networks:
-      - webproxy-backend
-    labels:
-      caddy: assets${HPI_HOSTNAME_SUFFIX}.${HPI_DNS_DOMAIN}
-      caddy.handle_path: /mcp*
-      caddy.handle_path.0_rewrite: "* /mcp"
-      caddy.handle_path.1_reverse_proxy: http://snipe-mcp:8001
 
 networks:
   webproxy-backend:

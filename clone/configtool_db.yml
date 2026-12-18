@@ -1,0 +1,40 @@
+homepi:
+  environments:
+    base:
+      - clone.default
+
+  config:
+    clone:
+      default:
+        hpi_clone_source_path:
+          value: "/opt/homepi/local-data"
+          env:
+            - HPI_CLONE_SOURCE_PATH
+            - TF_VAR_HPI_CLONE_SOURCE_PATH
+        hpi_clone_destination_path:
+          value: "/volume1/share"
+          env:
+            - HPI_CLONE_DESTINATION_PATH
+            - TF_VAR_HPI_CLONE_DESTINATION_PATH
+        hpi_clone_sftp_host:
+          value: ""
+          env:
+            - HPI_CLONE_SFTP_HOST
+            - TF_VAR_HPI_CLONE_SFTP_HOST
+        hpi_clone_sftp_port:
+          value: "22"
+          env:
+            - HPI_CLONE_SFTP_PORT
+            - TF_VAR_HPI_CLONE_SFTP_PORT
+        hpi_clone_sftp_username:
+          value: hpi_clone_sftp
+          secret_namespace: homepi_secrets.vault
+          env:
+            - HPI_CLONE_SFTP_USERNAME
+            - TF_VAR_HPI_CLONE_SFTP_USERNAME
+        hpi_clone_sftp_password:
+          value: hpi_clone_sftp
+          secret_namespace: homepi_secrets.vault
+          env:
+            - HPI_CLONE_SFTP_PASSWORD
+            - TF_VAR_HPI_CLONE_SFTP_PASSWORD

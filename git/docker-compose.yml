@@ -57,6 +57,9 @@ services:
       - webproxy-backend
     volumes:
       - ${HPI_LOCAL_DATA_PATH}/gitea/postgres_db:/var/lib/postgresql
+    deploy:
+      labels:
+        getwud.app/tag.include: '^$${major}(?:\.\d+)?$$'
 
 networks:
   webproxy-backend:

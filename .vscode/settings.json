@@ -32,6 +32,9 @@
   },
   "yaml.format.enable": true,
   "yaml.validate": true,
+  "[opentofu]": {
+    "editor.defaultFormatter": "opentofu.vscode-opentofu"
+  },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.rulers": [92],
   "code-runner.runInTerminal": true,

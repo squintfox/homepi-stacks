@@ -23,6 +23,7 @@ services:
     volumes:
       - ${HPI_LOCAL_DATA_PATH}/plex/config:/config
       - ${HPI_LOCAL_DATA_PATH}/plex/transcode:/transcode
+      - ${HPI_LOCAL_DATA_PATH}/plex/media:/media
       - ${HPI_LOCAL_DATA_PATH}/share/media:/data
     networks:
       - webproxy-backend

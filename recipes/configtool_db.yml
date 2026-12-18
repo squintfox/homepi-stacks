@@ -29,3 +29,15 @@ homepi:
           env:
             - OPENAI_API_KEY
             - TF_VAR_OPENAI_API_KEY
+        hpi_recipes_openid_client_username:
+          value: hpi_recipes_openid_client
+          secret_namespace: homepi_secrets.vault
+          env:
+            - RECIPES_OPENID_CLIENT_USERNAME
+            - TF_VAR_RECIPES_OPENID_CLIENT_USERNAME
+        hpi_recipes_openid_client_secret:
+          value: hpi_recipes_openid_client
+          secret_namespace: homepi_secrets.vault
+          env:
+            - RECIPES_OPENID_CLIENT_SECRET
+            - TF_VAR_RECIPES_OPENID_CLIENT_SECRET

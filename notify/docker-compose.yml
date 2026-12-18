@@ -20,6 +20,7 @@ services:
       # You can generate random tokens using the ntfy token generate command.
       # NTFY_AUTH_TOKENS: "mailrise:${HPI_NTFY_MAILRISE_TOKEN}"
       NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
+      NTFY_CACHE_DURATION: 168h
       # NTFY_AUTH_FILE: /var/lib/ntfy/auth.db
       NTFY_ATTACHMENT_CACHE_DIR: /var/lib/ntfy/attachments
       NTFY_UPSTREAM_BASE_URL: https://ntfy.sh

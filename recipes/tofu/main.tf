@@ -107,6 +107,14 @@ resource "portainer_stack" "recipes" {
     name  = "OPENAI_API_KEY"
     value = var.OPENAI_API_KEY
   }
+  env {
+    name  = "RECIPES_OPENID_CLIENT_USERNAME"
+    value = var.RECIPES_OPENID_CLIENT_USERNAME
+  }
+  env {
+    name  = "RECIPES_OPENID_CLIENT_SECRET"
+    value = var.RECIPES_OPENID_CLIENT_SECRET
+  }
   
   lifecycle {
     ignore_changes = [repository_reference_name]

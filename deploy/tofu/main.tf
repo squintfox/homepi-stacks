@@ -35,6 +35,11 @@ provider "portainer" {
 data "portainer_environment" "swarm" {
   name = "local-swarm"
 }
+# this strips the suffix for the OIDC provider port if it's the default HTTPS port 443, because
+# Keycloak doesn't expect the default HTTPS port to be included in the URL
+locals {
+  semaphore_oidc_provider_port_suffix = var.HPI_HTTPS_PORT == "443" ? "" : ":${var.HPI_HTTPS_PORT}"
+}
 
 # EDIT: 
 resource "portainer_stack" "deploy" {
@@ -69,6 +74,10 @@ resource "portainer_stack" "deploy" {
     value = var.HPI_HTTPS_PORT
   }
   env {
+    name  = "SEMAPHORE_OIDC_PROVIDER_PORT_SUFFIX"
+    value = local.semaphore_oidc_provider_port_suffix
+  }
+  env {
     name  = "HPI_LOCAL_IP_ADDRESS"
     value = var.HPI_LOCAL_IP_ADDRESS
   }
@@ -94,6 +103,14 @@ resource "portainer_stack" "deploy" {
   env {
     name  = "SEMAPHORE_ACCESS_KEY"
     value = var.SEMAPHORE_ACCESS_KEY
+  }
+  env {
+    name  = "SEMAPHORE_OIDC_CLIENT_ID"
+    value = var.SEMAPHORE_OIDC_CLIENT_ID
+  }
+  env {
+    name  = "SEMAPHORE_OIDC_CLIENT_SECRET"
+    value = var.SEMAPHORE_OIDC_CLIENT_SECRET
   }
   env {
     name  = "HPI_PRIMARY_EMAIL"

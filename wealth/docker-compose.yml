@@ -23,6 +23,8 @@ services:
       caddy.tls.propagation_delay: 120s
       caddy.tls.dns: desec
       caddy.tls.dns.token: ${HPI_DESEC_TOKEN}
+      loggifly.monitor: "true"
+      loggifly.ignore_keywords: "(HistoricalNotSupported)"
     deploy:
       labels:
         homepage.group: Money & Benefits
