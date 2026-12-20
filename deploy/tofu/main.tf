@@ -89,6 +89,10 @@ resource "portainer_stack" "deploy" {
     value = var.HPI_DESEC_TOKEN
   }
   env {
+    name  = "HPI_TIME_ZONE"
+    value = var.HPI_TIME_ZONE
+  }
+  env {
     name  = "SEMAPHORE_DB_DATABASE"
     value = var.SEMAPHORE_DB_DATABASE
   }

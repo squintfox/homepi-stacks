@@ -21,6 +21,12 @@ variable "HPI_HTTPS_PORT" {
 variable "HPI_LOCAL_DATA_PATH" {
   type = string
 }
+variable "HPI_APP_UID" {
+  type = string
+}
+variable "HPI_APP_GID" {
+  type = string
+}
 variable "HPI_CLONE_SOURCE_PATH" {
   type = string
 }

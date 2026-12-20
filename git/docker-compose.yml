@@ -9,6 +9,7 @@ services:
       # static
       - GITEA__database__HOST=gitea-db
       - GITEA__database__DB_TYPE=postgres
+      - GITEA__database__NAME=gitea
       - GITEA__oauth2__ENABLED=true
       - GITEA__oauth2__DEFAULT_APPLICATIONS=git-credential-manager
       - GITEA__oauth2__ACCESS_TOKEN_EXPIRATION_TIME=43200
@@ -19,10 +20,7 @@ services:
       - USER_UID=${HPI_APP_UID}
       - USER_GID=${HPI_APP_GID}
       - GITEA__database__PASSWD=${GITEA_DATABASE_PASSWORD}
-      # Portainer optional 
-      - GITEA__database__USER=${GITEA_DATABASE_USER:-gitea}
-      - GITEA__database__NAME=${GITEA_DATABASE_NAME:-gitea}
-      # Portainer managed
+      - GITEA__database__USER=${GITEA_DATABASE_USERNAME:-gitea}
     volumes:
       - ${HPI_LOCAL_DATA_PATH}/gitea/gitea:/data
       - /etc/localtime:/etc/localtime:ro
@@ -48,18 +46,18 @@ services:
     dns:
       - ${HPI_LOCAL_IP_ADDRESS}
     environment:
+      - POSTGRES_DB=gitea
       # configtool managed
       - POSTGRES_PASSWORD=${GITEA_DATABASE_PASSWORD}
-      # Portainer optional
-      - POSTGRES_USER=${GITEA_DATABASE_USER:-gitea}
-      - POSTGRES_DB=${GITEA_DATABASE_NAME:-gitea}
+      - POSTGRES_USER=${GITEA_DATABASE_USERNAME:-gitea}
     networks:
       - webproxy-backend
     volumes:
       - ${HPI_LOCAL_DATA_PATH}/gitea/postgres_db:/var/lib/postgresql
     deploy:
       labels:
-        getwud.app/tag.include: '^$${major}(?:\.\d+)?$$'
+        getwud.app/tag.include: '^$${major}$$'
+        getwud.app/watch.digest: 'true'
 
 networks:
   webproxy-backend:

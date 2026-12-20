@@ -13,7 +13,8 @@ services:
       - webproxy-backend
     deploy:
       labels:
-        getwud.app/tag.include: '^$${major}(?:\.\d+)?$$'
+        getwud.app/tag.include: '^$${major}$$'
+        getwud.app/watch.digest: 'true'
 
   semaphore:
     image: semaphoreui/semaphore:latest

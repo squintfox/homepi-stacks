@@ -27,7 +27,8 @@ services:
     image: henrygd/beszel-agent
     dns:
       - ${HPI_LOCAL_IP_ADDRESS}
-    network_mode: host
+    networks:
+      - host
     volumes:
       # trying to use the docker proxy didn't work completely, networking wasn't working
       # and some metrics didn't show
@@ -107,7 +108,8 @@ services:
       - webproxy-backend
     deploy:
       labels:
-        getwud.app/tag.include: '^$${major}(?:\.\d+)?$$'
+        getwud.app/tag.include: '^$${major}$$'
+        getwud.app/watch.digest: 'true'
 
   loggifly:
     image: ghcr.io/clemcer/loggifly:v2
@@ -136,6 +138,9 @@ services:
       MERGE_MATCHES: "true"
 
 networks:
+  host:
+    external: true
+    name: host
   webproxy-backend:
     external: true
 

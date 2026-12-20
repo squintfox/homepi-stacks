@@ -61,6 +61,14 @@ resource "portainer_stack" "clone" {
     value = var.HPI_LOCAL_DATA_PATH
   }
   env {
+    name  = "HPI_APP_UID"
+    value = var.HPI_APP_UID
+  }
+  env {
+    name  = "HPI_APP_GID"
+    value = var.HPI_APP_GID
+  }
+  env {
     name  = "HPI_CLONE_SOURCE_PATH"
     value = var.HPI_CLONE_SOURCE_PATH
   }

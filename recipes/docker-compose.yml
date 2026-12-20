@@ -7,7 +7,6 @@ services:
       - ${HPI_LOCAL_DATA_PATH}/mealie/data:/app/data
     environment:
       # VAULT
-      SECRET_KEY: ${RECIPES_SECRET_KEY}
       POSTGRES_USER: ${RECIPES_DB_USERNAME}
       POSTGRES_PASSWORD: ${RECIPES_DB_PASSWORD}
       OIDC_CLIENT_ID: ${RECIPES_OPENID_CLIENT_USERNAME}
@@ -78,7 +77,8 @@ services:
       - webproxy-backend
     deploy:
       labels:
-        getwud.app/tag.include: '^$${major}(?:\.\d+)?$$'
+        getwud.app/tag.include: '^$${major}$$'
+        getwud.app/watch.digest: 'true'
 
 networks:
   webproxy-backend:

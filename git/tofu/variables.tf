@@ -34,6 +34,10 @@ variable "HPI_DESEC_TOKEN" {
   type        = string
 }
 
+variable "HPI_TIME_ZONE" {
+  type        = string
+}
+
 variable "HPI_APP_UID" {
   type        = string
 }

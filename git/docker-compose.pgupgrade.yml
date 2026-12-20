@@ -2,11 +2,10 @@ services:
   # gitea-db:
   #   image: postgres:17
   #   environment:
+  #     - POSTGRES_DB=gitea
   #     # configtool managed
   #     - POSTGRES_PASSWORD=${GITEA_DATABASE_PASSWORD}
-  #     # Portainer optional
-  #     - POSTGRES_USER=${GITEA_DATABASE_USER:-gitea}
-  #     - POSTGRES_DB=${GITEA_DATABASE_NAME:-gitea}
+  #     - POSTGRES_USER=${GITEA_DATABASE_USERNAME:-gitea}
   #   networks:
   #     - webproxy-backend
   #   volumes:
@@ -16,7 +15,7 @@ services:
     image: pgautoupgrade/pgautoupgrade:latest
     environment:
       PGAUTO_ONESHOT: 'yes'
-      POSTGRES_USER: ${GITEA_DATABASE_USER:-gitea}
+      POSTGRES_USER: ${GITEA_DATABASE_USERNAME:-gitea}
       POSTGRES_PASSWORD: ${GITEA_DATABASE_PASSWORD}
     volumes:
       - ${HPI_LOCAL_DATA_PATH}/gitea/postgres_db:/var/lib/postgresql

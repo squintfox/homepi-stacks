@@ -31,6 +31,9 @@ variable "HPI_LOCAL_IP_ADDRESS" {
 variable "HPI_DESEC_TOKEN" {
   type        = string
 }
+variable "HPI_TIME_ZONE" {
+  type        = string
+}
 variable "SEMAPHORE_DB_DATABASE" {
   type        = string
 }

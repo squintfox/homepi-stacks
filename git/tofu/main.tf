@@ -74,6 +74,10 @@ resource "portainer_stack" "git" {
     value = var.HPI_DESEC_TOKEN
   }
   env {
+    name  = "HPI_TIME_ZONE"
+    value = var.HPI_TIME_ZONE
+  }
+  env {
     name  = "HPI_APP_UID"
     value = var.HPI_APP_UID
   }

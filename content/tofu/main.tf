@@ -89,6 +89,26 @@ resource "portainer_stack" "content" {
     name  = "HPI_APP_GID"
     value = var.HPI_APP_GID
   }
+  env {
+    name  = "HPI_RADARR_APIKEY"
+    value = var.HPI_RADARR_APIKEY
+  }
+  env {
+    name  = "HPI_SONARR_APIKEY"
+    value = var.HPI_SONARR_APIKEY
+  }
+  env {
+    name  = "HPI_LIDARR_APIKEY"
+    value = var.HPI_LIDARR_APIKEY
+  }
+  env {
+    name  = "HPI_WHISPARR_APIKEY"
+    value = var.HPI_WHISPARR_APIKEY
+  }
+  env {
+    name  = "HPI_PROWLARR_APIKEY"
+    value = var.HPI_PROWLARR_APIKEY
+  }
 
   lifecycle {
     ignore_changes = [repository_reference_name]

@@ -91,6 +91,10 @@ resource "portainer_stack" "watch" {
     name  = "HPI_TIME_ZONE"
     value = var.HPI_TIME_ZONE
   }
+  env {
+    name  = "HPI_PLEX_CLAIM"
+    value = var.HPI_PLEX_CLAIM
+  }
   
   lifecycle {
     ignore_changes = [repository_reference_name]

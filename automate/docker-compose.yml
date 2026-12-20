@@ -14,7 +14,8 @@ services:
       - webproxy-backend
     deploy:
       labels:
-        getwud.app/tag.include: '^$${major}(?:\.\d+)?$$'
+        getwud.app/tag.include: '^$${major}$$'
+        getwud.app/watch.digest: 'true'
       
   homeassistant:
     image: homeassistant/home-assistant:stable

@@ -1,4 +1,21 @@
-# setup
+# Content
+
+Radarr, Sonarr, Lidarr, Whisparr, Bazarr, Seerr, Prowlarr and FlareSolverr.
+
+## Vaultwarden items
+
+See the [shared prerequisites](../README.md#shared-secret-prerequisites).
+Put each application's API key in the item's **Password** field:
+
+| Item | Application |
+| --- | --- |
+| `hpi_radarr_apikey` | Radarr |
+| `hpi_sonarr_apikey` | Sonarr |
+| `hpi_lidarr_apikey` | Lidarr |
+| `hpi_whisparr_apikey` | Whisparr |
+| `hpi_prowlarr_apikey` | Prowlarr |
+
+## Setup
 
 - log into and set up u/p
     - Lidarr (Music)

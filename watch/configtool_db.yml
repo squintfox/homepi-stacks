@@ -1,0 +1,14 @@
+homepi:
+  environments:
+    base:
+      - watch.default
+
+  config:
+    watch:
+      default:
+        hpi_plex_claim:
+          value: hpi_plex_claim
+          secret_namespace: homepi_secrets.vault
+          env:
+            - HPI_PLEX_CLAIM
+            - TF_VAR_HPI_PLEX_CLAIM

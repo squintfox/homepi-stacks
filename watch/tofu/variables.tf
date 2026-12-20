@@ -40,3 +40,7 @@ variable "HPI_APP_GID" {
 variable "HPI_TIME_ZONE" {
   type        = string
 }
+variable "HPI_PLEX_CLAIM" {
+  type        = string
+  sensitive   = true
+}
