@@ -13,11 +13,16 @@ services:
       TS_USERSPACE: "true"
     volumes:
       - ${HPI_LOCAL_DATA_PATH}/tailscale:/var/lib/tailscale
+    networks:
+      - host
     labels:
       loggifly.monitor: "true"
       loggifly.ignore_keywords: "operation timed out"
-      
     deploy:
       restart_policy:
         condition: any
 
+networks:
+  host:
+    external: true
+    name: host
