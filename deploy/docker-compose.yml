@@ -53,7 +53,7 @@ services:
     # ports:
     #   - 3000:3000
     configs:
-      - source: semaphore_requirements
+      - source: deploy_semaphore_requirements
         target: /etc/semaphore/requirements.txt
     volumes:
       - ${HPI_LOCAL_DATA_PATH}:/local-data
@@ -77,5 +77,5 @@ networks:
     external: true
 
 configs:
-  semaphore_requirements:
-    file: ./files/requirements.txt
+  deploy_semaphore_requirements:
+    external: true
