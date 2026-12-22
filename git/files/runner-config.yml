@@ -1,0 +1,3 @@
+container:
+  docker_host: "-"
+  options: "--dns ${HPI_LOCAL_IP_ADDRESS}"

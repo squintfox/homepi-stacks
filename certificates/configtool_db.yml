@@ -1,0 +1,8 @@
+homepi:
+  environments:
+    base:
+      - certificates.default
+
+  config:
+    certificates:
+      default: {}

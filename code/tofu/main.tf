@@ -51,6 +51,7 @@ resource "portainer_stack" "code" {
 
   git_repository_authentication = false
   prune                         = true
+  stack_webhook                 = true
 
   # EDIT: 
   env {
@@ -96,5 +97,17 @@ resource "portainer_stack" "code" {
 
   lifecycle {
     ignore_changes = [repository_reference_name]
+  }
+}
+
+resource "terraform_data" "redeploy_trigger" {
+  triggers_replace = timestamp()
+}
+
+resource "portainer_webhook_execute" "redeploy" {
+  stack_id = portainer_stack.code.webhook_id
+
+  lifecycle {
+    replace_triggered_by = [terraform_data.redeploy_trigger]
   }
 }

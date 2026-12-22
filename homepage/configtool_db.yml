@@ -1,0 +1,8 @@
+homepi:
+  environments:
+    base:
+      - homepage.default
+
+  config:
+    homepage:
+      default: {}

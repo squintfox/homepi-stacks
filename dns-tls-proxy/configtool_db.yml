@@ -1,0 +1,8 @@
+homepi:
+  environments:
+    base:
+      - dns-tls-proxy.default
+
+  config:
+    dns-tls-proxy:
+      default: {}

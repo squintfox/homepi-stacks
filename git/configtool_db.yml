@@ -19,3 +19,9 @@ homepi:
           env:
             - GITEA_DATABASE_PASSWORD
             - TF_VAR_GITEA_DATABASE_PASSWORD
+        hpi_gitea_runner_token:
+          value: hpi_gitea_runner_token
+          secret_namespace: homepi_secrets.vault
+          env:
+            - GITEA_RUNNER_REGISTRATION_TOKEN
+            - TF_VAR_GITEA_RUNNER_REGISTRATION_TOKEN

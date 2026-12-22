@@ -1,4 +1,4 @@
-FROM astral/uv:python3.14-bookworm-slim
+FROM astral/uv:python3.15-trixie-slim
 
 ENV UV_COMPILE_BYTECODE=1
 ENV UV_LINK_MODE=copy

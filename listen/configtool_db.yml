@@ -1,0 +1,8 @@
+homepi:
+  environments:
+    base:
+      - listen.default
+
+  config:
+    listen:
+      default: {}

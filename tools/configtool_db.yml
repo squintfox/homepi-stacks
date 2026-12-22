@@ -1,0 +1,8 @@
+homepi:
+  environments:
+    base:
+      - tools.default
+
+  config:
+    tools:
+      default: {}

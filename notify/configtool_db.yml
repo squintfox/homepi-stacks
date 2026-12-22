@@ -1,0 +1,8 @@
+homepi:
+  environments:
+    base:
+      - notify.default
+
+  config:
+    notify:
+      default: {}

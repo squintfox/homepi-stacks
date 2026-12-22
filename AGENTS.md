@@ -10,7 +10,7 @@ A stack is a folder in this repo that defines one Docker Swarm stack, deployed t
   migrate.sh             # creates /local-data folders, copies defaults (required, executable)
   tofu/main.tf           # portainer_stack resource (required)
   tofu/variables.tf      # one variable per env var passed to the stack (required)
-  configtool_db.yml      # only if the stack needs its own config/secrets
+  configtool_db.yml      # stack config/secrets; empty default when none are needed
   default_files/         # optional; seed config copied by migrate.sh
 ```
 
@@ -42,7 +42,8 @@ The easiest start is to copy a small existing stack (`files/` for a secret + web
 
 4. **tofu/variables.tf** — declare a `variable` for every `var.*` used in `main.tf`; mark secrets `sensitive = true`.
 
-5. **configtool_db.yml** (only when the stack has new env vars/secrets):
+5. **configtool_db.yml** — use `default: {}` when the stack has no new env vars/secrets;
+   otherwise add them under `default`:
    ```yaml
    homepi:
      environments:
