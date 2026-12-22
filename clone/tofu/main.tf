@@ -1,112 +1,12 @@
-terraform {
-  required_providers {
-    portainer = {
-      source  = "portainer/portainer"
-      version = "~> 1.0"
-    }
-  }
-
-  encryption {
-    key_provider "pbkdf2" "tfstate" {
-      passphrase = var.HPI_TFSTATE_PASSPHRASE
-    }
-    method "aes_gcm" "tfstate" {
-      keys = key_provider.pbkdf2.tfstate
-    }
-    method "unencrypted" "migrate" {}
-    state {
-      method = method.aes_gcm.tfstate
-      fallback {
-        method = method.unencrypted.migrate
-      }
-    }
-  }
-}
-
-provider "portainer" {
-  endpoint = "https://manage${var.HPI_HOSTNAME_SUFFIX}.${var.HPI_DNS_DOMAIN}:${var.HPI_HTTPS_PORT}"
-  api_key  = var.HPI_PORTAINER_TOKEN
-}
-
-data "portainer_environment" "swarm" {
-  name = "local-swarm"
-}
-
-resource "portainer_stack" "clone" {
-  name                      = "clone"
-  deployment_type           = "swarm"
-  method                    = "repository"
-  endpoint_id               = data.portainer_environment.swarm.id
-  repository_url            = var.HPI_STACKS_REPO_URL
-  repository_reference_name = "refs/heads/release"
-  file_path_in_repository   = "clone/docker-compose.yml"
-
-  git_repository_authentication = false
-  prune                         = true
-  stack_webhook                 = true
-
-  env {
-    name  = "HPI_HOSTNAME_SUFFIX"
-    value = var.HPI_HOSTNAME_SUFFIX
-  }
-  env {
-    name  = "HPI_DNS_DOMAIN"
-    value = var.HPI_DNS_DOMAIN
-  }
-  env {
-    name  = "HPI_HTTPS_PORT"
-    value = var.HPI_HTTPS_PORT
-  }
-  env {
-    name  = "HPI_LOCAL_DATA_PATH"
-    value = var.HPI_LOCAL_DATA_PATH
-  }
-  env {
-    name  = "HPI_APP_UID"
-    value = var.HPI_APP_UID
-  }
-  env {
-    name  = "HPI_APP_GID"
-    value = var.HPI_APP_GID
-  }
-  env {
-    name  = "HPI_CLONE_SOURCE_PATH"
-    value = var.HPI_CLONE_SOURCE_PATH
-  }
-  env {
-    name  = "HPI_CLONE_DESTINATION_PATH"
-    value = var.HPI_CLONE_DESTINATION_PATH
-  }
-  env {
-    name  = "HPI_CLONE_SFTP_HOST"
-    value = var.HPI_CLONE_SFTP_HOST
-  }
-  env {
-    name  = "HPI_CLONE_SFTP_PORT"
-    value = var.HPI_CLONE_SFTP_PORT
-  }
-  env {
-    name  = "HPI_CLONE_SFTP_USERNAME"
-    value = var.HPI_CLONE_SFTP_USERNAME
-  }
-  env {
-    name  = "HPI_CLONE_SFTP_PASSWORD"
-    value = var.HPI_CLONE_SFTP_PASSWORD
-  }
-
-  lifecycle {
-    ignore_changes = [repository_reference_name]
-  }
-}
-
-resource "terraform_data" "redeploy_trigger" {
-  triggers_replace = timestamp()
-}
-
-resource "portainer_webhook_execute" "redeploy" {
-  stack_id = portainer_stack.clone.webhook_id
-
-  lifecycle {
-    replace_triggered_by = [terraform_data.redeploy_trigger]
-  }
+locals {
+  stack_name   = "clone"
+  compose_path = "clone/docker-compose.yml"
+  environment = sensitive([
+    { name = "HPI_CLONE_SOURCE_PATH", value = var.HPI_CLONE_SOURCE_PATH },
+    { name = "HPI_CLONE_DESTINATION_PATH", value = var.HPI_CLONE_DESTINATION_PATH },
+    { name = "HPI_CLONE_SFTP_HOST", value = var.HPI_CLONE_SFTP_HOST },
+    { name = "HPI_CLONE_SFTP_PORT", value = var.HPI_CLONE_SFTP_PORT },
+    { name = "HPI_CLONE_SFTP_USERNAME", value = var.HPI_CLONE_SFTP_USERNAME },
+    { name = "HPI_CLONE_SFTP_PASSWORD", value = var.HPI_CLONE_SFTP_PASSWORD },
+  ])
 }
