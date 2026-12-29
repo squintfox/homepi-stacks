@@ -1,9 +1,6 @@
 terraform_binary              = "tofu"
 terragrunt_version_constraint = ">= 1.2.4, < 1.3.0"
 
-terraform {
-  no_dot_terragrunt_cache = true
-}
 
 generate "shared" {
   path      = "shared.generated.tf"
